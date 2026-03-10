@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>لوفينغ هومز - فندق الحيوانات الأليفة الفاخر</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        /* ===== زر الترجمة ===== */
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+        
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .lang-btn:hover, .lang-btn.active {
+            background: #ff6b6b;
+            border-color: #ff6b6b;
+        }
+        
+        /* ===== تحكم الصوت ===== */
+        .sound-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+        }
+        
+        .sound-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        
+        .sound-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .sound-btn.muted {
+            background: #95a5a6;
+        }
+        
+        /* ===== أدوات الوصول ===== */
+        .accessibility-tools {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .accessibility-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        
+        .accessibility-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ===== وضع التباين العالي ===== */
+        body.high-contrast {
+            background: black;
+            color: yellow;
+        }
+        
+        body.high-contrast .btn,
+        body.high-contrast .package-btn,
+        body.high-contrast .shop-btn {
+            background: yellow;
+            color: black;
+            border: 2px solid white;
+        }
+        
+        body.high-contrast .facility-card,
+        body.high-contrast .package-card,
+        body.high-contrast .shop-card {
+            background: black;
+            color: yellow;
+            border: 2px solid yellow;
+        }
+        
+        /* ===== خط كبير ===== */
+        body.large-text {
+            font-size: 1.2rem;
+        }
+        
+        body.large-text h1 { font-size: 3.5rem; }
+        body.large-text h2 { font-size: 2.8rem; }
+        body.large-text h3 { font-size: 2rem; }
+        
+        /* ===== خريطة الموقع ===== */
+        .sitemap {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem auto;
+            max-width: 1200px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .sitemap h2 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .sitemap-section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 0.5rem;
+        }
+        
+        .sitemap-section ul {
+            list-style: none;
+        }
+        
+        .sitemap-section li {
+            margin: 0.8rem 0;
+        }
+        
+        .sitemap-section a {
+            color: #7f8c8d;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .sitemap-section a:hover {
+            color: #ff6b6b;
+            padding-right: 0.5rem;
+        }
+        
+        header { 
+            background: rgba(44, 62, 80, 0.95);
+            color: white; 
+            padding: 1rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo h1 { 
+            font-size: 2rem; 
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        
+        .logo p { color: #f1f2f6; font-size: 0.9rem; }
+        
+        .search-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 0.3rem 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            padding: 0.5rem;
+            width: 200px;
+            outline: none;
+        }
+        
+        .search-box input::placeholder { color: rgba(255,255,255,0.7); }
+        
+        .search-box button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-top: 0.5rem;
+            padding: 1rem;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 2000;
+        }
+        
+        .search-results.show { display: block; animation: slideDown 0.3s; }
+        
+        .search-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .search-item:hover {
+            background: #f8f9fa;
+            transform: translateX(-5px);
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        nav a:hover, nav a.active { 
+            background: #ff6b6b; 
+            transform: translateY(-2px);
+        }
+        
+        .header-icons button { 
+            background: none; 
+            border: none; 
+            color: white; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            position: relative;
+            margin: 0 0.3rem;
+            transition: 0.3s;
+        }
+        
+        .header-icons button:hover { transform: scale(1.2); }
+        
+        .cart-count { 
+            position: absolute; 
+            top: -5px; 
+            right: -5px; 
+            background: #ff4757; 
+            color: white; 
+            border-radius: 50%; 
+            padding: 0.2rem 0.5rem; 
+            font-size: 0.8rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff4757);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255,75,43,0.3);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255,75,43,0.5);
+        }
+        
+        .btn-info {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+        }
+        
+        .section {
+            padding: 5rem 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #ff6b6b;
+        }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .facility-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.2);
+        }
+        
+        .facility-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== سلايدر الصور المتحركة ===== */
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 30px;
+            margin: 2rem 0;
+        }
+        
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .slider-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+        
+        .slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: #ff6b6b;
+            transform: scale(1.2);
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .package-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.3);
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .package-btn {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff4757);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        
+        .package-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .modal-content h2 {
+            font-size: 2.5rem;
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-close {
+            padding: 1rem 3rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: #ff4757;
+            transform: scale(1.05);
+        }
+        
+        .other-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .other-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        
+        .other-item:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .info-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 700px;
+            margin: 3rem auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .info-section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ff6b6b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #27ae60, #219a52);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(39,174,96,0.4);
+        }
+        
+        .info-display {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+        }
+        
+        .info-display.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .info-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1rem;
+        }
+        
+        .info-item strong {
+            color: #2c3e50;
+            width: 150px;
+            display: inline-block;
+        }
+        
+        .close-btn {
+            display: block;
+            width: 200px;
+            margin: 2rem auto 0;
+            padding: 1rem;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        
+        .products-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white; 
+            border-radius: 15px; 
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .products-table th { 
+            background: #2c3e50; 
+            color: white; 
+            padding: 1rem; 
+        }
+        
+        .products-table td { 
+            padding: 1rem; 
+            border-bottom: 1px solid #ecf0f1; 
+        }
+        
+        .products-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .product-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem; 
+        }
+        
+        .product-info img { 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .add-to-cart { 
+            background: #27ae60; 
+            color: white; 
+            border: none; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            transform: scale(1.1);
+            background: #219a52;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 2rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            color: #ff6b6b;
+            transform: translateY(-3px);
+        }
+        
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: #27ae60;
+            color: white;
+            z-index: 9999;
+            animation: slideIn 0.3s;
+        }
+        
+        .alert.error {
+            background: #ff4757;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .btn { font-size: 1rem; padding: 0.8rem 1.5rem; }
+            .hero-content h2 { font-size: 2.5rem; }
+            .search-box input { width: 150px; }
+            .image-slider { height: 300px; }
+        }
+
+        .page {
+            display: none;
+        }
+        
+        #home-page {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+        
+        .cart-overlay.open {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #ff6b6b;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff6b6b;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .cart-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #ecf0f1;
+        }
+        
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+        
+        .checkout-btn, .clear-cart-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkout-btn {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .clear-cart-btn {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            color: #95a5a6;
+            padding: 2rem;
+        }
+
+        .shop-page, .product-page, .blog-page, .services-page,
+        .packages-page, .facilities-page, .checkout-page, .support-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .product-main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .product-main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .product-thumbnails {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .product-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.7;
+        }
+
+        .product-thumb:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .product-thumb.active {
+            opacity: 1;
+            border: 3px solid #ff6b6b;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.2);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== أدوات الوصول ===== -->
+    <div class="accessibility-tools">
+        <button class="accessibility-btn" onclick="toggleContrast()" title="تباين عالي">👁️</button>
+        <button class="accessibility-btn" onclick="increaseFont()" title="تكبير الخط">A+</button>
+        <button class="accessibility-btn" onclick="decreaseFont()" title="تصغير الخط">A-</button>
+        <button class="accessibility-btn" onclick="resetAccessibility()" title="إعادة ضبط">🔄</button>
+    </div>
+
+    <!-- ===== تحكم الصوت ===== -->
+    <div class="sound-control">
+        <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+    </div>
+
+    <header>
+        <div class="logo">
+            <h1 id="site-title">لوفينغ هومز</h1>
+            <p id="site-subtitle">فندق الحيوانات الأليفة الفاخر - هونج كونج</p>
+        </div>
+
+        <div class="language-switcher">
+            <button class="lang-btn active" onclick="switchLanguage('ar')">العربية</button>
+            <button class="lang-btn" onclick="switchLanguage('en')">English</button>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="بحث..." onkeyup="searchProducts()">
+                <button onclick="searchProducts()">🔍</button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')" class="active" id="nav-home">الرئيسية</a></li>
+                <li><a onclick="showPage('shop')" id="nav-shop">المتجر</a></li>
+                <li><a onclick="showPage('product')" id="nav-product">المنتج</a></li>
+                <li><a onclick="showPage('blog')" id="nav-blog">المدونة</a></li>
+                <li><a onclick="showPage('services')" id="nav-services">الخدمات</a></li>
+                <li><a onclick="showPage('packages')" id="nav-packages">الباقات</a></li>
+                <li><a onclick="showPage('facilities')" id="nav-facilities">المرافق</a></li>
+                <li><a onclick="showPage('checkout')" id="nav-checkout">الدفع</a></li>
+                <li><a onclick="showPage('support')" id="nav-support">الدعم</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-icons">
+            <button onclick="openCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+        </div>
+    </header>
+
+    <!-- ===== الصفحة الرئيسية ===== -->
+    <div id="home-page" class="page">
+        <!-- سلايدر الصور المتحركة -->
+        <div class="image-slider" id="imageSlider">
+            <div class="slider-container" id="sliderContainer">
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=1200" alt="كلب لطيف">
+                </div>
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?w=1200" alt="كلب في الحديقة">
+                </div>
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200" alt="كلب يلعب">
+                </div>
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=1200" alt="كلب سعيد">
+                </div>
+            </div>
+            <div class="slider-dots" id="sliderDots">
+                <span class="slider-dot active" onclick="goToSlide(0)"></span>
+                <span class="slider-dot" onclick="goToSlide(1)"></span>
+                <span class="slider-dot" onclick="goToSlide(2)"></span>
+                <span class="slider-dot" onclick="goToSlide(3)"></span>
+            </div>
+        </div>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h2 id="hero-title">حيواناتك الأليفة تستحق الأفضل</h2>
+                <p id="hero-text">إقامة فاخرة ورعاية متميزة لحيواناتك الأليفة في هونج كونج</p>
+                <div class="button-group">
+                    <button class="btn" onclick="playSound(); showPage('packages')" id="shop-now-btn">تسوق الآن</button>
+                    <button class="btn btn-info" onclick="playSound(); showInfoModal()" id="info-btn">معلومات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Modal -->
+        <div class="modal" id="infoModal">
+            <div class="modal-content">
+                <h2 id="modal-title">🏨 عن لوفينغ هومز</h2>
+                <p id="modal-text">مرحباً بكم في لوفينغ هومز، فندق الحيوانات الأليفة الفاخر في هونج كونج. نقدم رعاية استثنائية لحيواناتكم الأليفة مع مرافق حديثة وطاقم ذو خبرة.</p>
+                <button class="modal-close" onclick="playSound(); closeInfoModal()" id="modal-close">إغلاق</button>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2 class="section-title" id="facilities-title">مرافقنا المتميزة</h2>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">✂️</div>
+                    <h3 id="facility1">صالة حلاقة</h3>
+                    <p id="facility1-desc">خدمات حلاقة احترافية تشمل الاستحمام وقص الأظافر</p>
+                                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🌡️</div>
+                    <h3 id="facility2">غرف مكيفة</h3>
+                    <p id="facility2-desc">غرف فاخرة مع تدفئة وتبريد تحت الأرضية وتلفزيون</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🚗</div>
+                    <h3 id="facility3">خدمة التوصيل</h3>
+                    <p id="facility3-desc">خدمة توصيل من وإلى المكان في جميع أنحاء هونج كونج</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🌳</div>
+                    <h3 id="facility4">مراعي خارجية آمنة</h3>
+                    <p id="facility4-desc">مناطق خارجية مسيجة ومراقبة للتمرين الآمن</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🏥</div>
+                    <h3 id="facility5">خدمات بيطرية 24/7</h3>
+                    <p id="facility5-desc">رعاية بيطرية على مدار الساعة مع أطباء محترفين</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🎮</div>
+                    <h3 id="facility6">حظيرة لعب داخلية</h3>
+                    <p id="facility6-desc">مساحة لعب داخلية واسعة مع ألعاب وأنشطة</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: white;">
+            <h2 class="section-title" style="color: #2c3e50;" id="additional-title">مرافق إضافية</h2>
+            <div class="other-grid">
+                <div class="other-item" id="add1">🐾 مراقبة الحيوانات</div>
+                <div class="other-item" id="add2">🌲 تمشية في الغابات</div>
+                <div class="other-item" id="add3">🌱 مساحة عشب خاصة</div>
+                <div class="other-item" id="add4">📸 تحديثات صور يومية</div>
+                <div class="other-item" id="add5">🏃 مسار رشاقة</div>
+                <div class="other-item" id="add6">🛁 علاجات سبا</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title" id="packages-title">باقاتنا</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3 id="package1">مميزة</h3>
+                    <div class="package-price">$89/day</div>
+                    <ul class="package-features">
+                        <li id="p1f1">✓ أربعة أنشطة يومياً</li>
+                        <li id="p1f2">✓ مساحة عشب خاصة</li>
+                        <li id="p1f3">✓ تمشية في الغابات</li>
+                        <li id="p1f4">✓ تحديثات صور يومية</li>
+                    </ul>
+                    <button class="package-btn" onclick="playSound(); showAlert('الباقة المميزة تم اختيارها')" id="package1-btn">اختر الباقة</button>
+                </div>
+                <div class="package-card">
+                    <h3 id="package2">كلاسيكية</h3>
+                    <div class="package-price">$59/day</div>
+                    <ul class="package-features">
+                        <li id="p2f1">✓ ثلاثة أنشطة يومياً</li>
+                        <li id="p2f2">✓ حظيرة لعب داخلية</li>
+                        <li id="p2f3">✓ تمشية جماعية</li>
+                        <li id="p2f4">✓ تحديثات صور</li>
+                    </ul>
+                    <button class="package-btn" onclick="playSound(); showAlert('الباقة الكلاسيكية تم اختيارها')" id="package2-btn">اختر الباقة</button>
+                </div>
+                <div class="package-card">
+                    <h3 id="package3">يومية</h3>
+                    <div class="package-price">$39/day</div>
+                    <ul class="package-features">
+                        <li id="p3f1">✓ نشاطين يومياً</li>
+                        <li id="p3f2">✓ منطقة لعب خارجية</li>
+                        <li id="p3f3">✓ مسار رشاقة</li>
+                        <li id="p3f4">✓ لعب تحت الإشراف</li>
+                    </ul>
+                    <button class="package-btn" onclick="playSound(); showAlert('الباقة اليومية تم اختيارها')" id="package3-btn">اختر الباقة</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2 id="info-title">أدخل معلوماتك</h2>
+            <form id="infoForm">
+                <div class="form-group">
+                    <label id="name-label">الاسم الكامل *</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك" required>
+                </div>
+                <div class="form-group">
+                    <label id="email-label">البريد الإلكتروني *</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك" required>
+                </div>
+                <div class="form-group">
+                    <label id="phone-label">رقم الجوال *</label>
+                    <input type="tel" id="phone" placeholder="أدخل رقم جوالك" required>
+                </div>
+                <div class="form-group">
+                    <label id="address-label">العنوان *</label>
+                    <input type="text" id="address" placeholder="أدخل عنوانك" required>
+                </div>
+                <div class="form-group">
+                    <label id="payment-label">طريقة الدفع *</label>
+                    <select id="payment" required>
+                        <option value="">اختر طريقة الدفع</option>
+                        <option value="Visa">💳 فيزا</option>
+                        <option value="Mastercard">💳 ماستركارد</option>
+                        <option value="Cash">💵 نقداً</option>
+                    </select>
+                </div>
+                <button type="button" class="submit-btn" onclick="playSound(); showInfo()" id="submit-btn">إرسال المعلومات</button>
+            </form>
+        </section>
+
+        <div class="info-display" id="infoDisplay">
+            <h3 id="display-title">📋 معلوماتك</h3>
+            <div class="info-item"><strong id="display-name-label">الاسم:</strong> <span id="displayName"></span></div>
+            <div class="info-item"><strong id="display-email-label">البريد:</strong> <span id="displayEmail"></span></div>
+            <div class="info-item"><strong id="display-phone-label">الجوال:</strong> <span id="displayPhone"></span></div>
+            <div class="info-item"><strong id="display-address-label">العنوان:</strong> <span id="displayAddress"></span></div>
+            <div class="info-item"><strong id="display-payment-label">الدفع:</strong> <span id="displayPayment"></span></div>
+            <button class="close-btn" onclick="playSound(); closeInfo()" id="close-btn">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ===== صفحة المتجر ===== -->
+    <div id="shop-page" class="page" style="display: none;">
+        <div class="shop-page">
+            <div class="shop-header">
+                <h1 id="shop-title">🛍️ متجر الحيوانات</h1>
+                <p id="shop-subtitle">منتجات متميزة لحيواناتك الأليفة</p>
+            </div>
+            
+            <div class="shop-grid">
+                <div class="shop-card">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300" alt="لعبة">
+                    <h3 id="product1">لعبة الحبل التفاعلية</h3>
+                    <div class="shop-price">$19.99</div>
+                    <button class="shop-btn" onclick="playSound(); addToCart('لعبة الحبل التفاعلية', 19.99)" id="add1-btn">أضف للسلة</button>
+                </div>
+                <div class="shop-card">
+                    <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=300" alt="تحف">
+                    <h3 id="product2">تحف نادرة</h3>
+                    <div class="shop-price">$19.99</div>
+                    <button class="shop-btn" onclick="playSound(); addToCart('تحف نادرة', 19.99)" id="add2-btn">أضف للسلة</button>
+                </div>
+                <div class="shop-card">
+                    <img src="https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=300" alt="وحوش">
+                    <h3 id="product3">وحوش لذيذة</h3>
+                    <div class="shop-price">$19.99</div>
+                    <button class="shop-btn" onclick="playSound(); addToCart('وحوش لذيذة', 19.99)" id="add3-btn">أضف للسلة</button>
+                </div>
+                <div class="shop-card">
+                    <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=300" alt="علامة">
+                    <h3 id="product4">علامة تجارية</h3>
+                    <div class="shop-price">$19.99</div>
+                    <button class="shop-btn" onclick="playSound(); addToCart('علامة تجارية', 19.99)" id="add4-btn">أضف للسلة</button>
+                </div>
+            </div>
+            
+            <h2 style="font-size: 2rem; margin: 3rem 0 1.5rem;" id="all-products">جميع المنتجات</h2>
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th id="table-product">المنتج</th>
+                        <th id="table-category">التصنيف</th>
+                        <th id="table-price">السعر</th>
+                        <th id="table-add">إضافة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="product-info">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=100" alt="لعبة">
+                            <span>لعبة الحبل التفاعلية</span>
+                        </td>
+                        <td>ألعاب</td>
+                        <td>$19.99</td>
+                        <td><button class="add-to-cart" onclick="playSound(); addToCart('لعبة الحبل التفاعلية', 19.99)">+</button></td>
+                    </tr>
+                    <tr>
+                        <td class="product-info">
+                            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=100" alt="تحف">
+                            <span>تحف نادرة</span>
+                        </td>
+                        <td>نوادر</td>
+                        <td>$19.99</td>
+                        <td><button class="add-to-cart" onclick="playSound(); addToCart('تحف نادرة', 19.99)">+</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== صفحة المنتج ===== -->
+    <div id="product-page" class="page" style="display: none;">
+        <div class="product-page">
+            <div class="product-header">
+                <h1 id="product-detail-title">🐕 تفاصيل المنتج</h1>
+                <p id="product-detail-subtitle">معلومات تفصيلية عن منتجاتنا المتميزة</p>
+            </div>
+            
+            <div class="product-container">
+                <div class="product-gallery">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600" alt="منتج" class="product-main-image" id="productMainImage" onclick="playSound(); openImageModal(this.src)">
+                    <div class="product-thumbnails">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=100" alt="صورة 1" class="product-thumb active" onclick="playSound(); changeProductImage(this.src)">
+                        <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=100" alt="صورة 2" class="product-thumb" onclick="playSound(); changeProductImage(this.src)">
+                        <img src="https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=100" alt="صورة 3" class="product-thumb" onclick="playSound(); changeProductImage(this.src)">
+                        <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=100" alt="صورة 4" class="product-thumb" onclick="playSound(); changeProductImage(this.src)">
+                    </div>
+                </div>
+                
+                <div class="product-details">
+                    <div class="product-category" style="color: #ff6b6b; font-size: 1.1rem;" id="product-category">🐕 ألعاب واكسسوارات</div>
+                    <h1 class="product-title" style="font-size: 2.5rem; margin: 1rem 0;" id="product-name">لعبة الحبل التفاعلية</h1>
+                    
+                    <div class="product-rating" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div class="stars" style="color: #ffd700;">★★★★★</div>
+                        <span class="reviews" style="color: #7f8c8d;" id="product-reviews">(١٢٨ تقييم)</span>
+                    </div>
+                    
+                    <div class="product-price-box" style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px;">
+                        <span class="current-price" style="font-size: 2.5rem; color: #ff6b6b; font-weight: bold;" id="current-price">$19.99</span>
+                        <span class="old-price" style="font-size: 1.5rem; color: #95a5a6; text-decoration: line-through; margin-right: 1rem;" id="old-price">$29.99</span>
+                        <span class="discount" style="background: #27ae60; color: white; padding: 0.3rem 1rem; border-radius: 25px;" id="discount">-٣٣٪</span>
+                    </div>
+                    
+                    <div class="product-description" style="margin: 2rem 0;">
+                        <h3 id="about-title">عن هذا المنتج</h3>
+                        <p style="color: #7f8c8d; line-height: 1.8;" id="product-description">تصميمنا الفريد مصنوع بحب وعناية هذه اللعبة المتينة توفر ساعات من المرح لصديقك الفروي</p>
+                    </div>
+                    
+                    <ul class="product-features" style="list-style: none; margin: 2rem 0;">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;" id="feature1">✓ هيكل متين للمضغ الشديد</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;" id="feature2">✓ يساعد في تنظيف الأسنان وتدليك اللثة</li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid #ecf0f1;" id="feature3">✓ مثالي للعب التفاعلي</li>
+                    </ul>
+                    
+                    <div class="product-actions" style="display: flex; gap: 1rem; margin: 2rem 0;">
+                        <div class="quantity-selector" style="display: flex; align-items: center; border: 1px solid #ddd; border-radius: 25px;">
+                            <button class="quantity-btn" style="width: 50px; height: 50px; background: none; border: none; font-size: 1.5rem; cursor: pointer;" onclick="playSound(); changeQuantity(-1)">-</button>
+                            <input type="text" class="quantity-input" id="productQuantity" value="1" style="width: 60px; text-align: center; border: none; font-size: 1.2rem;" readonly>
+                            <button class="quantity-btn" style="width: 50px; height: 50px; background: none; border: none; font-size: 1.5rem; cursor: pointer;" onclick="playSound(); changeQuantity(1)">+</button>
+                        </div>
+                        <button class="add-to-cart-large" style="flex: 1; background: #27ae60; color: white; border: none; border-radius: 25px; font-size: 1.2rem; cursor: pointer;" onclick="playSound(); addToCartFromProduct()" id="add-to-cart-product">أضف للسلة</button>
+                    </div>
+                    
+                    <div class="product-meta" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ecf0f1;">
+                        <p><span style="font-weight: 600;" id="meta-category">التصنيف:</span> <span id="meta-category-value">ألعاب</span></p>
+                        <p><span style="font-weight: 600;" id="meta-availability">التوفر:</span> <span id="meta-availability-value">✅ متوفر</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== صفحة المدونة ===== -->
+    <div id="blog-page" class="page" style="display: none;">
+        <div class="blog-page">
+            <div class="blog-header">
+                <h1 id="blog-title">🐾 مدونة العناية بالحيوانات</h1>
+                <p id="blog-subtitle">نصائح وقصص وإرشادات لحيوانات سعيدة وصحية</p>
+            </div>
+            
+            <div class="blog-categories" style="display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; flex-wrap: wrap;">
+                <span class="blog-category active" style="padding: 0.5rem 1.5rem; background: #ff6b6b; color: white; border-radius: 25px; cursor: pointer;" onclick="playSound(); filterBlog('all')" id="cat-all">جميع المقالات</span>
+                <span class="blog-category" style="padding: 0.5rem 1.5rem; background: #f8f9fa; border-radius: 25px; cursor: pointer;" onclick="playSound(); filterBlog('care')" id="cat-care">العناية</span>
+                <span class="blog-category" style="padding: 0.5rem 1.5rem; background: #f8f9fa; border-radius: 25px; cursor: pointer;" onclick="playSound(); filterBlog('training')" id="cat-training">التدريب</span>
+            </div>
+            
+            <div class="blog-grid">
+                <div class="blog-card" data-category="care" onclick="playSound(); openBlogPost(1)">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400" alt="عناية">
+                    <div class="blog-content">
+                        <h3 class="blog-title" id="post1-title">١٠ نصائح أساسية لمربي الحيوانات الجدد</h3>
+                        <p class="blog-excerpt" style="color: #7f8c8d;" id="post1-excerpt">قدوم حيوان أليف جديد تجربة مثيرة إليك كل ما تحتاج معرفته...</p>
+                    </div>
+                </div>
+                <div class="blog-card" data-category="health" onclick="playSound(); openBlogPost(2)">
+                    <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?w=400" alt="صحة">
+                    <div class="blog-content">
+                        <h3 class="blog-title" id="post2-title">مشاكل صحية شائعة لدى الكلاب</h3>
+                        <p class="blog-excerpt" style="color: #7f8c8d;" id="post2-excerpt">تعرف على المشاكل الصحية الشائعة وكيفية الوقاية منها...</p>
+                    </div>
+                </div>
+                <div class="blog-card" data-category="training" onclick="playSound(); openBlogPost(3)">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400" alt="تدريب">
+                    <div class="blog-content">
+                        <h3 class="blog-title" id="post3-title">التدريب بالتعزيز الإيجابي</h3>
+                        <p class="blog-excerpt" style="color: #7f8c8d;" id="post3-excerpt">اكتشف قوة التدريب بالتعزيز الإيجابي...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== صفحة الخدمات ===== -->
+    <div id="services-page" class="page" style="display: none;">
+        <div class="services-page">
+            <div class="services-header">
+                <h1 id="services-title">🐾 خدماتنا</h1>
+                <p id="services-subtitle">رعاية متميزة لحيواناتك الأليفة</p>
+            </div>
+            
+            <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="service-card" style="background: #f8f9fa; padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div class="service-icon" style="font-size: 3rem;">✂️</div>
+                    <h3 id="service1">صالة حلاقة</h3>
+                    <p id="service1-desc">خدمات حلاقة احترافية</p>
+                </div>
+                <div class="service-card" style="background: #f8f9fa; padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div class="service-icon" style="font-size: 3rem;">🏥</div>
+                    <h3 id="service2">رعاية بيطرية</h3>
+                    <p id="service2-desc">خدمات بيطرية ٢٤ ساعة</p>
+                </div>
+                <div class="service-card" style="background: #f8f9fa; padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div class="service-icon" style="font-size: 3rem;">🚗</div>
+                    <h3 id="service3">تاكسي الحيوانات</h3>
+                    <p id="service3-desc">نقل من وإلى المكان</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== صفحة الباقات ===== -->
+    <div id="packages-page" class="page" style="display: none;">
+        <div class="packages-page">
+            <div class="packages-header">
+                <h1 id="packages-title">📦 باقاتنا</h1>
+                <p id="packages-subtitle">اختر الباقة المناسبة لحيوانك</p>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3 id="package-day">يومية</h3>
+                    <div class="package-price">$39/day</div>
+                    <ul class="package-features">
+                        <li id="day1">✓ نزهتان يومياً</li>
+                        <li id="day2">✓ لعب خارجي</li>
+                    </ul>
+                </div>
+                <div class="package-card">
+                    <h3 id="package-classic">كلاسيكية</h3>
+                    <div class="package-price">$59/day</div>
+                    <ul class="package-features">
+                        <li id="classic1">✓ ثلاث نزهات يومياً</li>
+                        <li id="classic2">✓ لعب داخلي</li>
+                    </ul>
+                </div>
+                <div class="package-card">
+                    <h3 id="package-premium">مميزة</h3>
+                    <div class="package-price">$89/day</div>
+                    <ul class="package-features">
+                        <li id="premium1">✓ أربع نزهات يومياً</li>
+                        <li id="premium2">✓ عشب خاص</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== صفحة المرافق ===== -->
+    <div id="facilities-page" class="page" style="display: none;">
+        <div class="facilities-page">
+            <div class="facilities-header">
+                <h1 id="facilities-title">🏨 مرافقنا</h1>
+                <p id="facilities-subtitle">وسائل راحة فاخرة لحيواناتك</p>
+            </div>
+            
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">🌡️</div>
+                    <h3 id="facility-climate">تحكم بالمناخ</h3>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🌳</div>
+                    <h3 id="facility-outdoor">جري خارجي</h3>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🎮</div>
+                    <h3 id="facility-play">حظيرة لعب</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== صفحة الدفع ===== -->
+    <div id="checkout-page" class="page" style="display: none;">
+        <div class="checkout-page">
+            <div class="checkout-header">
+                <h1 id="checkout-title">💳 الدفع</h1>
+                <p id="checkout-subtitle">أكمل حجزك</p>
+            </div>
+            <p style="text-align: center; padding: 3rem;" id="checkout-text">محتوى صفحة الدفع</p>
+        </div>
+    </div>
+
+    <!-- ===== صفحة الدعم ===== -->
+    <div id="support-page" class="page" style="display: none;">
+        <div class="support-page">
+            <div class="support-header">
+                <h1 id="support-title">💬 الدعم</h1>
+                <p id="support-subtitle">نحن هنا للمساعدة</p>
+            </div>
+            <p style="text-align: center; padding: 3rem;" id="support-text">محتوى صفحة الدعم</p>
+        </div>
+    </div>
+
+    <!-- ===== خريطة الموقع ===== -->
+    <div class="sitemap">
+        <h2 id="sitemap-title">🗺️ خريطة الموقع</h2>
+        <div class="sitemap-grid">
+            <div class="sitemap-section">
+                <h3 id="sitemap-main">الصفحات الرئيسية</h3>
+                <ul>
+                    <li><a onclick="playSound(); showPage('home')" id="sitemap-home">الرئيسية</a></li>
+                    <li><a onclick="playSound(); showPage('shop')" id="sitemap-shop">المتجر</a></li>
+                    <li><a onclick="playSound(); showPage('product')" id="sitemap-product">المنتج</a></li>
+                    <li><a onclick="playSound(); showPage('blog')" id="sitemap-blog">المدونة</a></li>
+                </ul>
+            </div>
+            <div class="sitemap-section">
+                <h3 id="sitemap-services">الخدمات</h3>
+                <ul>
+                    <li><a onclick="playSound(); showPage('services')" id="sitemap-services-link">الخدمات</a></li>
+                    <li><a onclick="playSound(); showPage('packages')" id="sitemap-packages">الباقات</a></li>
+                    <li><a onclick="playSound(); showPage('facilities')" id="sitemap-facilities">المرافق</a></li>
+                </ul>
+            </div>
+            <div class="sitemap-section">
+                <h3 id="sitemap-support">الدعم</h3>
+                <ul>
+                    <li><a onclick="playSound(); showPage('checkout')" id="sitemap-checkout">الدفع</a></li>
+                    <li><a onclick="playSound(); showPage('support')" id="sitemap-support-link">الدعم</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== سلة المشتريات ===== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 id="cart-title">🛒 سلة المشتريات</h2>
+            <button class="close-cart" onclick="playSound(); closeCart()">✖</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart" id="empty-cart">السلة فارغة</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total" id="cartTotal">الإجمالي: $0.00</div>
+            <button class="checkout-btn" onclick="playSound(); checkout()" id="checkout-btn">إتمام الشراء</button>
+            <button class="clear-cart-btn" onclick="playSound(); clearCart()" id="clear-cart-btn">تفريغ السلة</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="playSound(); closeCart()"></div>
+
+    <!-- ===== Modal للمدونة ===== -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">عنوان المقال</h2>
+            <div id="modalBody" style="margin: 2rem 0;"></div>
+            <button class="modal-close" onclick="playSound(); closeBlogModal()" id="modal-close-btn">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ===== Modal لتكبير الصور ===== -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <img id="modalImage" src="" style="width: 100%; border-radius: 15px;" alt="صورة مكبرة">
+            <button class="modal-close" onclick="playSound(); closeImageModal()" style="margin-top: 1rem;">إغلاق</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 id="footer-title">لوفينغ هومز</h3>
+                <p id="footer-address">📍 ١٢٣ شارع الحيوانات، هونج كونج</p>
+                <p id="footer-phone">📞 +٨٥٢ ١٢٣٤ ٥٦٧٨</p>
+                <p id="footer-email">✉️ info@lovinghomes.hk</p>
+            </div>
+            <div>
+                <h3 id="footer-links">روابط سريعة</h3>
+                <p><a href="#" onclick="playSound(); showPage('services')" id="footer-services">الخدمات</a></p>
+                <p><a href="#" onclick="playSound(); showPage('packages')" id="footer-packages">الباقات</a></p>
+                <p><a href="#" onclick="playSound(); showPage('facilities')" id="footer-facilities">المرافق</a></p>
+            </div>
+            <div>
+                <h3 id="footer-follow">تابعنا</h3>
+                <div class="social-icons">
+                    <a href="#" onclick="playSound(); showAlert('فيسبوك')" id="footer-fb">📘</a>
+                    <a href="#" onclick="playSound(); showAlert('تويتر')" id="footer-tw">🐦</a>
+                    <a href="#" onclick="playSound(); showAlert('انستغرام')" id="footer-ig">📷</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p id="copyright">© ٢٠٢٤ لوفينغ هومز - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== المتغيرات العامة =====
+        const products = ['تحف نادرة', 'وحوش لذيذة', 'لعبة الحبل', 'علامة تجارية', 'لعبة تفاعلية'];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let productQuantity = 1;
+        let currentLanguage = 'ar';
+        let soundEnabled = true;
+        let currentSlide = 0;
+        let slideInterval;
+
+        // ===== دوال الصوت =====
+        function playSound() {
+            if (!soundEnabled) return;
+            const audio = new Audio();
+            audio.src = 'data:audio/wav;base64,UklGRlwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAAA8';
+            audio.volume = 0.2;
+            audio.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function toggleSound() 
+        {
+            soundEnabled = !soundEnabled;
+            const soundBtn = document.getElementById('soundBtn');
+            soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+                        soundBtn.classList.toggle('muted', !soundEnabled);
+            showAlert(soundEnabled ? '🔊 الصوت مفعل' : '🔇 الصوت مكتوم');
+        }
+
+        // ===== دوال سلايدر الصور =====
+        function startSlider() {
+            slideInterval = setInterval(() => {
+                let slides = document.querySelectorAll('.slider-slide');
+                let dots = document.querySelectorAll('.slider-dot');
+                currentSlide = (currentSlide + 1) % slides.length;
+                document.getElementById('sliderContainer').style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            }, 5000);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            document.getElementById('sliderContainer').style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+            playSound();
+        }
+
+        // ===== دوال الوصول =====
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            showAlert('تم تغيير التباين');
+            playSound();
+        }
+
+        function increaseFont() {
+            document.body.classList.add('large-text');
+            showAlert('تم تكبير الخط');
+            playSound();
+        }
+
+        function decreaseFont() {
+            document.body.classList.remove('large-text');
+            showAlert('تم تصغير الخط');
+            playSound();
+        }
+
+        function resetAccessibility() {
+            document.body.classList.remove('high-contrast', 'large-text');
+            showAlert('تم إعادة ضبط إعدادات الوصول');
+            playSound();
+        }
+
+        // ===== دوال الترجمة =====
+        const translations = {
+            ar: {
+                'site-title': 'لوفينغ هومز',
+                'site-subtitle': 'فندق الحيوانات الأليفة الفاخر - هونج كونج',
+                'nav-home': 'الرئيسية',
+                'nav-shop': 'المتجر',
+                'nav-product': 'المنتج',
+                'nav-blog': 'المدونة',
+                'nav-services': 'الخدمات',
+                'nav-packages': 'الباقات',
+                'nav-facilities': 'المرافق',
+                'nav-checkout': 'الدفع',
+                'nav-support': 'الدعم',
+                'hero-title': 'حيواناتك الأليفة تستحق الأفضل',
+                'hero-text': 'إقامة فاخرة ورعاية متميزة لحيواناتك الأليفة في هونج كونج',
+                'shop-now-btn': 'تسوق الآن',
+                'info-btn': 'معلومات',
+                'modal-title': '🏨 عن لوفينغ هومز',
+                'modal-text': 'مرحباً بكم في لوفينغ هومز، فندق الحيوانات الأليفة الفاخر في هونج كونج. نقدم رعاية استثنائية لحيواناتكم الأليفة مع مرافق حديثة وطاقم ذو خبرة.',
+                'modal-close': 'إغلاق',
+                'facilities-title': 'مرافقنا المتميزة',
+                'facility1': 'صالة حلاقة',
+                'facility1-desc': 'خدمات حلاقة احترافية تشمل الاستحمام وقص الأظافر',
+                'facility2': 'غرف مكيفة',
+                'facility2-desc': 'غرف فاخرة مع تدفئة وتبريد تحت الأرضية وتلفزيون',
+                'facility3': 'خدمة التوصيل',
+                'facility3-desc': 'خدمة توصيل من وإلى المكان في جميع أنحاء هونج كونج',
+                'facility4': 'مراعي خارجية آمنة',
+                'facility4-desc': 'مناطق خارجية مسيجة ومراقبة للتمرين الآمن',
+                'facility5': 'خدمات بيطرية 24/7',
+                'facility5-desc': 'رعاية بيطرية على مدار الساعة مع أطباء محترفين',
+                'facility6': 'حظيرة لعب داخلية',
+                'facility6-desc': 'مساحة لعب داخلية واسعة مع ألعاب وأنشطة',
+                'additional-title': 'مرافق إضافية',
+                'add1': '🐾 مراقبة الحيوانات',
+                'add2': '🌲 تمشية في الغابات',
+                'add3': '🌱 مساحة عشب خاصة',
+                'add4': '📸 تحديثات صور يومية',
+                'add5': '🏃 مسار رشاقة',
+                'add6': '🛁 علاجات سبا',
+                'packages-title': 'باقاتنا',
+                'package1': 'مميزة',
+                'p1f1': '✓ أربعة أنشطة يومياً',
+                'p1f2': '✓ مساحة عشب خاصة',
+                'p1f3': '✓ تمشية في الغابات',
+                'p1f4': '✓ تحديثات صور يومية',
+                'package1-btn': 'اختر الباقة',
+                'package2': 'كلاسيكية',
+                'p2f1': '✓ ثلاثة أنشطة يومياً',
+                'p2f2': '✓ حظيرة لعب داخلية',
+                'p2f3': '✓ تمشية جماعية',
+                'p2f4': '✓ تحديثات صور',
+                'package2-btn': 'اختر الباقة',
+                'package3': 'يومية',
+                'p3f1': '✓ نشاطين يومياً',
+                'p3f2': '✓ منطقة لعب خارجية',
+                'p3f3': '✓ مسار رشاقة',
+                'p3f4': '✓ لعب تحت الإشراف',
+                'package3-btn': 'اختر الباقة',
+                'info-title': 'أدخل معلوماتك',
+                'name-label': 'الاسم الكامل *',
+                'email-label': 'البريد الإلكتروني *',
+                'phone-label': 'رقم الجوال *',
+                'address-label': 'العنوان *',
+                'payment-label': 'طريقة الدفع *',
+                'submit-btn': 'إرسال المعلومات',
+                'display-title': '📋 معلوماتك',
+                'display-name-label': 'الاسم:',
+                'display-email-label': 'البريد:',
+                'display-phone-label': 'الجوال:',
+                'display-address-label': 'العنوان:',
+                'display-payment-label': 'الدفع:',
+                'close-btn': 'إغلاق',
+                'shop-title': '🛍️ متجر الحيوانات',
+                'shop-subtitle': 'منتجات متميزة لحيواناتك الأليفة',
+                'product1': 'لعبة الحبل التفاعلية',
+                'add1-btn': 'أضف للسلة',
+                'product2': 'تحف نادرة',
+                'add2-btn': 'أضف للسلة',
+                'product3': 'وحوش لذيذة',
+                'add3-btn': 'أضف للسلة',
+                'product4': 'علامة تجارية',
+                'add4-btn': 'أضف للسلة',
+                'all-products': 'جميع المنتجات',
+                'table-product': 'المنتج',
+                'table-category': 'التصنيف',
+                'table-price': 'السعر',
+                'table-add': 'إضافة',
+                'product-detail-title': '🐕 تفاصيل المنتج',
+                'product-detail-subtitle': 'معلومات تفصيلية عن منتجاتنا المتميزة',
+                'product-category': '🐕 ألعاب واكسسوارات',
+                'product-name': 'لعبة الحبل التفاعلية',
+                'product-reviews': '(١٢٨ تقييم)',
+                'about-title': 'عن هذا المنتج',
+                'product-description': 'تصميمنا الفريد مصنوع بحب وعناية هذه اللعبة المتينة توفر ساعات من المرح لصديقك الفروي',
+                'feature1': '✓ هيكل متين للمضغ الشديد',
+                'feature2': '✓ يساعد في تنظيف الأسنان وتدليك اللثة',
+                'feature3': '✓ مثالي للعب التفاعلي',
+                'add-to-cart-product': 'أضف للسلة',
+                'meta-category': 'التصنيف:',
+                'meta-availability': 'التوفر:',
+                'meta-availability-value': '✅ متوفر',
+                'related-title': 'قد يعجبك أيضاً',
+                'related1': 'تحف نادرة',
+                'related2': 'وحوش لذيذة',
+                'blog-title': '🐾 مدونة العناية بالحيوانات',
+                'blog-subtitle': 'نصائح وقصص وإرشادات لحيوانات سعيدة وصحية',
+                'cat-all': 'جميع المقالات',
+                'cat-care': 'العناية',
+                'cat-training': 'التدريب',
+                'post1-title': '١٠ نصائح أساسية لمربي الحيوانات الجدد',
+                'post1-excerpt': 'قدوم حيوان أليف جديد تجربة مثيرة إليك كل ما تحتاج معرفته...',
+                'post1-link': 'اقرأ المزيد ←',
+                'post2-title': 'مشاكل صحية شائعة لدى الكلاب',
+                'post2-excerpt': 'تعرف على المشاكل الصحية الشائعة وكيفية الوقاية منها...',
+                'post2-link': 'اقرأ المزيد ←',
+                'post3-title': 'التدريب بالتعزيز الإيجابي',
+                'post3-excerpt': 'اكتشف قوة التدريب بالتعزيز الإيجابي...',
+                'post3-link': 'اقرأ المزيد ←',
+                'services-title': '🐾 خدماتنا',
+                'services-subtitle': 'رعاية متميزة لحيواناتك الأليفة',
+                'service1': 'صالة حلاقة',
+                'service1-desc': 'خدمات حلاقة احترافية',
+                'service2': 'رعاية بيطرية',
+                'service2-desc': 'خدمات بيطرية ٢٤ ساعة',
+                'service3': 'تاكسي الحيوانات',
+                'service3-desc': 'نقل من وإلى المكان',
+                'packages-title': '📦 باقاتنا',
+                'packages-subtitle': 'اختر الباقة المناسبة لحيوانك',
+                'package-day': 'يومية',
+                'day1': '✓ نزهتان يومياً',
+                'day2': '✓ لعب خارجي',
+                'package-classic': 'كلاسيكية',
+                'classic1': '✓ ثلاث نزهات يومياً',
+                'classic2': '✓ لعب داخلي',
+                'package-premium': 'مميزة',
+                'premium1': '✓ أربع نزهات يومياً',
+                'premium2': '✓ عشب خاص',
+                'facilities-title': '🏨 مرافقنا',
+                'facilities-subtitle': 'وسائل راحة فاخرة لحيواناتك',
+                'facility-climate': 'تحكم بالمناخ',
+                'facility-outdoor': 'جري خارجي',
+                'facility-play': 'حظيرة لعب',
+                'checkout-title': '💳 الدفع',
+                'checkout-subtitle': 'أكمل حجزك',
+                'checkout-text': 'محتوى صفحة الدفع',
+                'support-title': '💬 الدعم',
+                'support-subtitle': 'نحن هنا للمساعدة',
+                'support-text': 'محتوى صفحة الدعم',
+                'sitemap-title': '🗺️ خريطة الموقع',
+                'sitemap-main': 'الصفحات الرئيسية',
+                'sitemap-home': 'الرئيسية',
+                'sitemap-shop': 'المتجر',
+                'sitemap-product': 'المنتج',
+                'sitemap-blog': 'المدونة',
+                'sitemap-services': 'الخدمات',
+                'sitemap-services-link': 'الخدمات',
+                'sitemap-packages': 'الباقات',
+                'sitemap-facilities': 'المرافق',
+                'sitemap-support': 'الدعم',
+                'sitemap-checkout': 'الدفع',
+                'sitemap-support-link': 'الدعم',
+                'cart-title': '🛒 سلة المشتريات',
+                'empty-cart': 'السلة فارغة',
+                'checkout-btn': 'إتمام الشراء',
+                'clear-cart-btn': 'تفريغ السلة',
+                'footer-title': 'لوفينغ هومز',
+                'footer-address': '📍 ١٢٣ شارع الحيوانات، هونج كونج',
+                'footer-phone': '📞 +٨٥٢ ١٢٣٤ ٥٦٧٨',
+                'footer-email': '✉️ info@lovinghomes.hk',
+                'footer-links': 'روابط سريعة',
+                'footer-services': 'الخدمات',
+                'footer-packages': 'الباقات',
+                'footer-facilities': 'المرافق',
+                'footer-follow': 'تابعنا',
+                'footer-fb': '📘',
+                'footer-tw': '🐦',
+                'footer-ig': '📷',
+                'copyright': '© ٢٠٢٤ لوفينغ هومز - جميع الحقوق محفوظة'
+            },
+            en: {
+                'site-title': 'Loving Homes',
+                'site-subtitle': 'Luxury Pet Hotel Hong Kong',
+                'nav-home': 'Home',
+                'nav-shop': 'Shop',
+                'nav-product': 'Product',
+                'nav-blog': 'Blog',
+                'nav-services': 'Services',
+                'nav-packages': 'Packages',
+                'nav-facilities': 'Facilities',
+                'nav-checkout': 'Checkout',
+                'nav-support': 'Support',
+                'hero-title': 'Your Pets Deserve the Best',
+                'hero-text': 'Luxury accommodation and premium care for your beloved pets in Hong Kong',
+                'shop-now-btn': 'Shop Now',
+                'info-btn': 'Information',
+                'modal-title': '🏨 About Loving Homes',
+                'modal-text': 'Welcome to Loving Homes, the premier luxury pet hotel in Hong Kong. We provide exceptional care for your beloved pets with state-of-the-art facilities and experienced staff.',
+                'modal-close': 'Close',
+                'facilities-title': 'Our Premium Facilities',
+                'facility1': 'Grooming Salon',
+                'facility1-desc': 'Professional grooming services including bathing, haircut, and nail trimming.',
+                'facility2': 'Climate Controlled Rooms',
+                'facility2-desc': 'Luxury rooms with underfloor heating/cooling and flat-screen TVs.',
+                'facility3': 'Pickup & Dropoff Service',
+                'facility3-desc': 'Convenient door-to-door transportation service anywhere in Hong Kong.',
+                'facility4': 'Secure Outdoor Runs',
+                'facility4-desc': 'Fully fenced and monitored outdoor areas for safe exercise.',
+                'facility5': '24/7 Veterinary Services',
+                'facility5-desc': 'Round-the-clock veterinary care with experienced professionals.',
+                'facility6': 'Indoor Play Barn',
+                'facility6-desc': 'Spacious indoor play area with toys, obstacles, and activities.',
+                'additional-title': 'Additional Facilities',
+                'add1': '🐾 Pet Monitoring',
+                'add2': '🌲 Forest Walks',
+                'add3': '🌱 Private Grass Space',
+                'add4': '📸 Daily Photo Updates',
+                'add5': '🏃 Agility Course',
+                'add6': '🛁 Spa Treatments',
+                'packages-title': 'Our Packages',
+                'package1': 'Premium',
+                'p1f1': '✓ Four activities daily',
+                'p1f2': '✓ Private grass space',
+                'p1f3': '✓ Forest walks',
+                'p1f4': '✓ Daily photo updates',
+                'package1-btn': 'Choose Package',
+                'package2': 'Classic',
+                'p2f1': '✓ Three activities daily',
+                'p2f2': '✓ Indoor play barn',
+                'p2f3': '✓ Group walks',
+                'p2f4': '✓ Photo updates',
+                'package2-btn': 'Choose Package',
+                'package3': 'Day Care',
+                'p3f1': '✓ Two activities daily',
+                'p3f2': '✓ Outdoor play area',
+                'p3f3': '✓ Agility course',
+                'p3f4': '✓ Supervised play',
+                'package3-btn': 'Choose Package',
+                'info-title': 'Enter Your Information',
+                'name-label': 'Full Name *',
+                'email-label': 'Email *',
+                'phone-label': 'Phone *',
+                'address-label': 'Address *',
+                'payment-label': 'Payment Method *',
+                'submit-btn': 'Submit Information',
+                'display-title': '📋 Your Information',
+                'display-name-label': 'Name:',
+                'display-email-label': 'Email:',
+                'display-phone-label': 'Phone:',
+                'display-address-label': 'Address:',
+                'display-payment-label': 'Payment:',
+                'close-btn': 'Close',
+                'shop-title': '🛍️ Our Pet Shop',
+                'shop-subtitle': 'Premium products for your beloved pets',
+                'product1': 'Tug-of-Fun Rope Toy',
+                'add1-btn': 'Add to Cart',
+                'product2': 'Vintage Mementos',
+                'add2-btn': 'Add to Cart',
+                'product3': 'Tasty Monsters',
+                'add3-btn': 'Add to Cart',
+                'product4': 'Trademarked',
+                'add4-btn': 'Add to Cart',
+                'all-products': 'All Products',
+                'table-product': 'Product',
+                'table-category': 'Category',
+                'table-price': 'Price',
+                'table-add': 'Add',
+                'product-detail-title': '🐕 Product Details',
+                'product-detail-subtitle': 'Detailed information about our premium products',
+                'product-category': '🐕 Toys & Accessories',
+                'product-name': 'Tug-of-Fun Rope Toy',
+                'product-reviews': '(128 reviews)',
+                'about-title': 'About this item',
+                'product-description': 'Our unique design is made with love and care. This durable rope toy provides hours of fun for your furry friend.',
+                'feature1': '✓ Durable construction for aggressive chewers',
+                'feature2': '✓ Helps clean teeth and massage gums',
+                'feature3': '✓ Perfect for interactive play',
+                'add-to-cart-product': 'Add to Cart',
+                'meta-category': 'Category:',
+                'meta-availability': 'Availability:',
+                'meta-availability-value': '✅ In Stock',
+                'related-title': 'You might also like',
+                'related1': 'Vintage Mementos',
+                'related2': 'Tasty Monsters',
+                'blog-title': '🐾 Pet Care Blog',
+                'blog-subtitle': 'Tips, stories, and advice for happy and healthy pets',
+                'cat-all': 'All Posts',
+                'cat-care': 'Pet Care',
+                'cat-training': 'Training',
+                'post1-title': '10 Essential Tips for First-Time Pet Owners',
+                'post1-excerpt': 'Bringing a new pet home is exciting! Here\'s everything you need to know...',
+                'post1-link': 'Read More →',
+                'post2-title': 'Common Health Issues in Dogs',
+                'post2-excerpt': 'Learn about common health problems and how to prevent them...',
+                'post2-link': 'Read More →',
+                'post3-title': 'Positive Reinforcement Training',
+                'post3-excerpt': 'Discover the power of positive reinforcement training...',
+                'post3-link': 'Read More →',
+                'services-title': '🐾 Our Services',
+                'services-subtitle': 'Premium care for your beloved pets',
+                'service1': 'Grooming Salon',
+                'service1-desc': 'Professional grooming services',
+                'service2': 'Veterinary Care',
+                'service2-desc': '24/7 veterinary services',
+                'service3': 'Pet Taxi',
+                'service3-desc': 'Door-to-door transportation',
+                'packages-title': '📦 Our Packages',
+                'packages-subtitle': 'Choose the perfect package for your pet',
+                'package-day': 'Day Care',
+                'day1': '✓ Two walks daily',
+                'day2': '✓ Outdoor play',
+                'package-classic': 'Classic',
+                'classic1': '✓ Three walks daily',
+                'classic2': '✓ Indoor play',
+                'package-premium': 'Premium',
+                'premium1': '✓ Four walks daily',
+                'premium2': '✓ Private grass',
+                'facilities-title': '🏨 Our Facilities',
+                'facilities-subtitle': 'Luxury amenities for your pets',
+                'facility-climate': 'Climate Control',
+                'facility-outdoor': 'Outdoor Runs',
+                'facility-play': 'Play Barn',
+                'checkout-title': '💳 Checkout',
+                'checkout-subtitle': 'Complete your booking',
+                'checkout-text': 'Checkout page content',
+                'support-title': '💬 Support',
+                'support-subtitle': 'We\'re here to help',
+                'support-text': 'Support page content',
+                'sitemap-title': '🗺️ Site Map',
+                'sitemap-main': 'Main Pages',
+                'sitemap-home': 'Home',
+                'sitemap-shop': 'Shop',
+                'sitemap-product': 'Product',
+                'sitemap-blog': 'Blog',
+                'sitemap-services': 'Services',
+                'sitemap-services-link': 'Services',
+                'sitemap-packages': 'Packages',
+                'sitemap-facilities': 'Facilities',
+                'sitemap-support': 'Support',
+                'sitemap-checkout': 'Checkout',
+                'sitemap-support-link': 'Support',
+                'cart-title': '🛒 Your Cart',
+                'empty-cart': 'Your cart is empty',
+                'checkout-btn': 'Proceed to Checkout',
+                'clear-cart-btn': 'Clear Cart',
+                'footer-title': 'Loving Homes',
+                'footer-address': '📍 123 Pet Street, Hong Kong',
+                'footer-phone': '📞 +852 1234 5678',
+                'footer-email': '✉️ info@lovinghomes.hk',
+                'footer-links': 'Quick Links',
+                'footer-services': 'Services',
+                'footer-packages': 'Packages',
+                'footer-facilities': 'Facilities',
+                'footer-follow': 'Follow Us',
+                'footer-fb': '📘',
+                'footer-tw': '🐦',
+                'footer-ig': '📷',
+                'copyright': '© 2024 Loving Homes - All Rights Reserved'
+            }
+        };
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            for (let key in translations[lang]) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[lang][key];
+                }
+            }
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            playSound();
+            showAlert(lang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+        }
+
+        // ===== دوال الصفحات =====
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.style.display = 'none');
+            
+            const target = document.getElementById(pageId + '-page');
+            if(target) target.style.display = 'block';
+            
+            const links = document.querySelectorAll('nav a');
+            links.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            playSound();
+        }
+
+        // ===== دوال البحث =====
+        function searchProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const results = document.getElementById('searchResults');
+            
+            if(input.length < 2) {
+                results.classList.remove('show');
+                return;
+            }
+            
+            const matches = products.filter(p => p.includes(input));
+            
+            if(matches.length > 0) {
+                results.innerHTML = matches.map(p => 
+                    `<div class="search-item" onclick="playSound(); selectProduct('${p}')">🔍 ${p}</div>`
+                ).join('');
+                results.classList.add('show');
+            } else {
+                results.innerHTML = '<div class="search-item">لا توجد نتائج</div>';
+                results.classList.add('show');
+            }
+        }
+
+        function selectProduct(product) {
+            showAlert(`✅ ${product} تم الاختيار`);
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').classList.remove('show');
+            playSound();
+        }
+
+        document.addEventListener('click', function(e) {
+            if(!e.target.closest('.search-container')) {
+                document.getElementById('searchResults').classList.remove('show');
+            }
+        });
+
+        // ===== دوال المعلومات =====
+        function showInfoModal() {
+            document.getElementById('infoModal').classList.add('show');
+            playSound();
+        }
+
+        function closeInfoModal() {
+            document.getElementById('infoModal').classList.remove('show');
+            playSound();
+        }
+
+        function showInfo() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const payment = document.getElementById('payment').value;
+            
+            if(!name || !email || !phone || !address || !payment) {
+                showAlert('❌ الرجاء ملء جميع الحقول', 'error');
+                playSound();
+                return;
+            }
+            
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('displayPhone').textContent = phone;
+            document.getElementById('displayAddress').textContent = address;
+            document.getElementById('displayPayment').textContent = payment;
+            
+            document.getElementById('infoDisplay').classList.add('show');
+            showAlert('✅ تم عرض المعلومات بنجاح');
+            playSound();
+        }
+
+        function closeInfo() {
+            document.getElementById('infoDisplay').classList.remove('show');
+            playSound();
+        }
+
+        // ===== دوال التنبيهات =====
+        function showAlert(message, type = 'success') {
+            const alert = document.createElement('div');
+            alert.className = 'alert';
+            alert.textContent = message;
+            if(type === 'error') alert.style.background = '#ff4757';
+            document.body.appendChild(alert);
+            setTimeout(() => alert.remove(), 2000);
+        }
+
+        // ===== دوال السلة =====
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">' + (currentLanguage === 'ar' ? 'السلة فارغة' : 'Your cart is empty') + '</p>';
+                cartTotal.textContent = (currentLanguage === 'ar' ? 'الإجمالي: ' : 'Total: ') + '$0.00';
+            } else {
+                let html = '';
+                let total = 0;
+                cart.forEach((item, i) => {
+                    html += `<div class="cart-item"><span>${item.name}</span> <span>$${item.price} <button onclick="playSound(); removeFromCart(${i})" style="background:none; border:none; color:#ff4757; cursor:pointer;">✖</button></span></div>`;
+                    total += item.price;
+                });
+                cartItems.innerHTML = html;
+                cartTotal.textContent = (currentLanguage === 'ar' ? 'الإجمالي: ' : 'Total: ') + `$${total.toFixed(2)}`;
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+            updateCartDisplay();
+            playSound();
+        }
+
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+            playSound();
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            showAlert(`✅ ${name} ${currentLanguage === 'ar' ? 'أضيف إلى السلة' : 'added to cart!'}`);
+            playSound();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            showAlert('❌ ' + (currentLanguage === 'ar' ? 'تم حذف المنتج' : 'Item removed'));
+            playSound();
+        }
+
+        function clearCart() {
+            if(cart.length === 0) {
+                showAlert((currentLanguage === 'ar' ? 'السلة فارغة' : 'Cart empty'), 'error');
+                return;
+            }
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            showAlert('🗑️ ' + (currentLanguage === 'ar' ? 'تم تفريغ السلة' : 'Cart cleared'));
+            playSound();
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                showAlert((currentLanguage === 'ar' ? 'السلة فارغة!' : 'Cart empty!'), 'error');
+                playSound();
+                return;
+            }
+            showAlert('🎉 ' + (currentLanguage === 'ar' ? 'تم إتمام الطلب' : 'Order placed!'));
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            closeCart();
+            playSound();
+        }
+
+        // ===== دوال المنتج =====
+        function changeProductImage(src) {
+            document.getElementById('productMainImage').src = src.replace('w=100', 'w=600');
+            document.querySelectorAll('.product-thumb').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            playSound();
+        }
+
+        function changeQuantity(delta) {
+            productQuantity = Math.max(1, productQuantity + delta);
+            document.getElementById('productQuantity').value = productQuantity;
+            playSound();
+        }
+
+        function addToCartFromProduct() {
+            for(let i = 0; i < productQuantity; i++) {
+                cart.push({ name: 'لعبة الحبل التفاعلية', price: 19.99 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showAlert(`✅ ${productQuantity} ${currentLanguage === 'ar' ? 'قطع أضيفت إلى السلة' : 'item(s) added to cart!'}`);
+            playSound();
+        }
+
+        // ===== دوال المدونة =====
+        const blogPosts = {
+            1: { 
+                title: "١٠ نصائح أساسية لمربي الحيوانات الجدد", 
+                content: "<img src='https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600' style='width:100%; border-radius:15px; margin-bottom:1rem;'><p>قدوم حيوان أليف جديد تجربة مثيرة إليك ١٠ نصائح مهمة...</p>" 
+            },
+            2: { 
+                title: "مشاكل صحية شائعة لدى الكلاب", 
+                content: "<img src='https://images.unsplash.com/photo-1534361960057-19889db9621e?w=600' style='width:100%; border-radius:15px; margin-bottom:1rem;'><p>تعرف على المشاكل الصحية الشائعة وكيفية الوقاية منها...</p>" 
+            },
+            3: { 
+                title: "التدريب بالتعزيز الإيجابي", 
+                content: "<img src='https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600' style='width:100%; border-radius:15px; margin-bottom:1rem;'><p>اكتشف قوة التدريب بالتعزيز الإيجابي...</p>" 
+            }
+        };
+
+        function openBlogPost(id) {
+            const post = blogPosts[id];
+            if(post) {
+                document.getElementById('modalTitle').textContent = post.title;
+                document.getElementById('modalBody').innerHTML = post.content;
+                document.getElementById('blogModal').classList.add('show');
+            }
+            playSound();
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blogModal').classList.remove('show');
+            playSound();
+        }
+
+        function filterBlog(category) {
+            const cards = document.querySelectorAll('.blog-card');
+            const categories = document.querySelectorAll('.blog-category');
+            
+            categories.forEach(cat => cat.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if(category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            playSound();
+        }
+
+        // ===== دوال الصور =====
+        function openImageModal(src) {
+            document.getElementById('modalImage').src = src;
+            document.getElementById('imageModal').classList.add('show');
+            playSound();
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('show');
+            playSound();
+        }
+
+        // ===== التهيئة =====
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            showPage('home');
+            switchLanguage('ar');
+            startSlider();
+            
+            document.addEventListener('keydown', function(e) {
+                if(e.key === 'Escape') {
+                    closeCart();
+                    closeInfoModal();
+                    closeBlogModal();
+                    closeImageModal();
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>
+           
